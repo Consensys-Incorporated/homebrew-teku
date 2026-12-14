@@ -5,7 +5,7 @@ class Teku < Formula
   # update with: ./updateTeku.sh <new-version>
   sha256 "18cd5aa485ad74396d132d34bfc2414a2ed142361f3b754cb6b204126d42df93"
 
-  depends_on "openjdk" => "21+"
+  depends_on "openjdk"
 
   def install
     cp_r ".", "#{prefix}/dist"
