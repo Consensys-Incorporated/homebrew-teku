@@ -8,7 +8,7 @@ function cleanup() {
 trap cleanup EXIT
 
 VERSION=${1?Must specify the Teku version to get}
-URL="https://github.com/Consensys/teku/releases/download/${VERSION}/teku-${VERSION}.zip"
+URL="https://github.com/Consensys-Incorporated/teku/releases/download/${VERSION}/teku-${VERSION}.zip"
 echo "Downloading version ${VERSION} of Teku from ${URL}..."
 curl -o "${TEMP}/teku-${VERSION}.zip" -L --fail "${URL}"
 
@@ -20,7 +20,7 @@ HASH=`shasum -a 256 ${TEMP}/teku-${VERSION}.zip | cut -d ' ' -f 1`
 cat > teku.rb <<EOF
 class Teku < Formula
   desc "Teku Ethereum 2 beacon chain client"
-  homepage "https://github.com/consensys/teku"
+  homepage "https://github.com/Consensys-Incorporated/teku"
   url "${URL}"
   # update with: ./updateTeku.sh <new-version>
   sha256 "${HASH}"
