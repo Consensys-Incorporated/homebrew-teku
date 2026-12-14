@@ -1,12 +1,11 @@
 class Teku < Formula
   desc "Teku Ethereum 2 beacon chain client"
-  homepage "https://github.com/consensys/teku"
-  url "https://artifacts.consensys.net/public/teku/raw/names/teku.zip/versions/26.11.1/teku-26.11.1.zip"
+  homepage "https://github.com/Consensys-Incorporated/teku"
+  url "https://github.com/Consensys-Incorporated/teku/releases/download/26.11.1/teku-26.11.1.zip"
   # update with: ./updateTeku.sh <new-version>
   sha256 "18cd5aa485ad74396d132d34bfc2414a2ed142361f3b754cb6b204126d42df93"
-  head "https://artifacts.consensys.net/public/teku/raw/names/teku.zip/versions/develop/teku-develop.zip"
 
-  depends_on "openjdk" => "21+"
+  depends_on "openjdk"
 
   def install
     cp_r ".", "#{prefix}/dist"

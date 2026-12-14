@@ -8,11 +8,11 @@ trap 'rm -rf "${TEMP}"' EXIT
 
 URL=$(sed -n 's/^  url "\(.*\)"$/\1/p' "${FORMULA}")
 SHA=$(sed -n 's/^  sha256 "\(.*\)"$/\1/p' "${FORMULA}")
-VERSION=$(sed -n 's#.*/versions/\([^/]*\)/teku-\1\.zip$#\1#p' <<<"${URL}")
+VERSION=$(sed -n 's#.*/download/\([^/]*\)/teku-\1\.zip$#\1#p' <<<"${URL}")
 [[ -n "${URL}" && -n "${SHA}" && -n "${VERSION}" ]] || { echo "Could not parse url/sha256/version from ${FORMULA}"; exit 1; }
 
-# GitHub release is still a draft when the homebrew PR is opened, so use tags, not releases.
-LATEST=$(git ls-remote --tags https://github.com/consensys/teku.git \
+# Compare against tags, not releases. A draft release has no public zip, so the download below catches that.
+LATEST=$(git ls-remote --tags https://github.com/Consensys-Incorporated/teku.git \
   | sed -n 's#.*refs/tags/\([0-9][0-9.]*\)$#\1#p' | sort -V | tail -1)
 echo "Formula version: ${VERSION}, latest Teku tag: ${LATEST}"
 [[ "${VERSION}" == "${LATEST}" ]] || { echo "FAIL: formula version ${VERSION} != latest tag ${LATEST}"; exit 1; }
