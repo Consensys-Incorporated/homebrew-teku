@@ -1,9 +1,9 @@
 class Teku < Formula
   desc "Teku Ethereum 2 beacon chain client"
   homepage "https://github.com/Consensys-Incorporated/teku"
-  url "https://github.com/Consensys-Incorporated/teku/releases/download/26.12.0/teku-26.12.0.zip"
+  url "https://github.com/Consensys-Incorporated/teku/releases/download/26.12.1/teku-26.12.1.zip"
   # update with: ./updateTeku.sh <new-version>
-  sha256 "5cb17f05e028d8413fe6deb34c890b8b1456a9fc52190d856008020b562d1b55"
+  sha256 "197865d907b6a160d6f789bc2569ede9101c6897ad8515e8827f68cf486c8bd9"
 
   depends_on "openjdk"
 
